@@ -2,7 +2,7 @@
 
 An AI-powered web application that helps job seekers optimize their resumes for Applicant Tracking Systems (ATS). Upload your resume, get an instant score, receive improvement suggestions, and match your profile against specific job descriptions.
 
-![UI Preview](https://github.com/your-username/smart-resume-analyzer/raw/main/preview.png) *(Placeholder: Add your own screenshot here)*
+![UI Preview](https://github.com/your-username/smart-resume-analyzer/raw/main/preview.png) 
 
 ## ✨ Features
 
