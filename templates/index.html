@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Resume Analyzer | ATS Checker</title>
+    <meta name="description" content="Optimize your resume with AI. Get ATS scores, skill suggestions, and job description matching.">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1 id="main-title">Smart Resume <span>Analyzer</span></h1>
+            <p class="subtitle">AI-Powered ATS Optimization & Job Matching</p>
+        </header>
+
+        <section class="analyzer-card">
+            <div class="upload-section">
+                <div id="drop-zone" class="drop-zone">
+                    <div class="upload-icon">📄</div>
+                    <p>Drag & Drop your resume or <span>click to browse</span></p>
+                    <p class="file-info">PDF or DOCX (Max 5MB)</p>
+                    <input type="file" id="resume-input" hidden accept=".pdf,.docx">
+                </div>
+                <div id="file-preview" class="file-preview hidden">
+                    <span id="filename-display">resume.pdf</span>
+                    <button id="remove-file">✕</button>
+                </div>
+            </div>
+
+            <div class="jd-section">
+                <label for="jd-input">Job Description (Optional)</label>
+                <textarea id="jd-input" placeholder="Paste the job description here to check for matching..."></textarea>
+            </div>
+
+            <button id="analyze-btn" class="primary-btn">Analyze My Resume</button>
+        </section>
+
+        <section id="results-section" class="results-section hidden">
+            <div class="results-grid">
+                <div class="result-card score-card">
+                    <h3>Overall ATS Score</h3>
+                    <div class="score-circle">
+                        <svg viewBox="0 0 36 36">
+                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path id="score-fill" class="circle-fill" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <div class="score-text">
+                            <span id="ats-score">0</span>
+                            <small>%</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card match-card" id="match-card-container">
+                    <h3>Job Match Score</h3>
+                    <div class="match-bar-container">
+                        <div id="match-bar-fill" class="match-bar-fill" style="width: 0%"></div>
+                    </div>
+                    <p id="match-text">Enter a Job Description to see your match score.</p>
+                </div>
+
+                <div class="result-card skills-card">
+                    <h3>Found Skills</h3>
+                    <div id="skills-list" class="tag-container">
+                        <!-- Skills will be injected here -->
+                    </div>
+                </div>
+
+                <div class="result-card suggestions-card">
+                    <h3>Suggestions for Improvement</h3>
+                    <ul id="suggestions-list">
+                        <!-- Suggestions will be injected here -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div id="loader" class="loader-overlay hidden">
+            <div class="spinner"></div>
+            <p>Analyzing your potential...</p>
+        </div>
+    </main>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
